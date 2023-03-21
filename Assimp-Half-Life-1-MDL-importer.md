@@ -336,6 +336,30 @@ The node **<MDL_bones>** stores the bone hierarchy of the entire model and conta
 
 Examples
 
+#### [master](https://github.com/assimp/assimp/tree/master)
+
+```cpp
+// Get the bones node that contains all MDL bones.
+auto mdl_bones = scene->mRootNode->FindNode("<MDL_bones>");
+
+// Get the first MDL root bone.
+auto first_mdl_root_bone = mdl_bones->mChildren[0];
+
+// Get the name of the first MDL root bone.
+aiString first_mdl_root_bone_name = first_mdl_root_bone->mName;
+
+// Find a bone named "My Bone".
+auto my_bone = bones->FindNode("My Bone");
+
+// Get the local transformation bone.
+auto my_bone_local_transform = my_bone->mTransformation;
+
+// Get the absolute bone transform.
+auto my_bone_abs_transform = my_bone->mParent->mTransformation * my_bone_local_transform;
+```
+
+#### <=[v5.2.5](https://github.com/assimp/assimp/releases/tag/v5.2.5)
+
 ```cpp
 // Get the bones node.
 auto bones = scene->mRootNode->FindNode("<MDL_bones>");
