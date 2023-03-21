@@ -349,7 +349,7 @@ auto first_mdl_root_bone = mdl_bones->mChildren[0];
 aiString first_mdl_root_bone_name = first_mdl_root_bone->mName;
 
 // Find a bone named "My Bone".
-auto my_bone = bones->FindNode("My Bone");
+auto my_bone = mdl_bones->FindNode("My Bone");
 
 // Get the local transformation bone.
 auto my_bone_local_transform = my_bone->mTransformation;
